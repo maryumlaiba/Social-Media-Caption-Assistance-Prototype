@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Caption Assistant</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #25243a;
+    background: linear-gradient(135deg, #fbf8ff, #f1f3ff, #fff8f4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.page {
+    width: 100%;
+    max-width: 1080px;
+    min-height: 610px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+    padding: 65px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 30px;
+    box-shadow: 0 24px 70px rgba(67,62,115,0.10);
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: #f1edff;
+    color: #7563b5;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+h1 {
+    margin: 25px 0 18px;
+    font-size: 55px;
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+h1 span {
+    color: #8b78d1;
+}
+
+.intro {
+    max-width: 440px;
+    color: #77758b;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.start {
+    display: inline-block;
+    padding: 15px 24px;
+    border-radius: 14px;
+    background: #8874cf;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 10px 22px rgba(136,116,207,0.25);
+    transition: 0.3s;
+}
+
+.start:hover {
+    background: #7762c2;
+    transform: translateY(-3px);
+}
+
+.note {
+    margin-top: 18px;
+    color: #aaa7b8;
+    font-size: 12px;
+}
+
+/* Illustration */
+
+.visual {
+    position: relative;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #e7ddff, #f4edff, transparent 72%);
+}
+
+.post-card {
+    position: relative;
+    width: 330px;
+    padding: 24px;
+    border-radius: 23px;
+    background: white;
+    box-shadow: 0 22px 55px rgba(70,61,118,0.13);
+    transform: rotate(2deg);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 22px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #cbbcff, #f3c9d9);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 20px;
+}
+
+.user-lines {
+    flex: 1;
+}
+
+.line {
+    height: 7px;
+    border-radius: 10px;
+    background: #eeeaf6;
+    margin: 5px 0;
+}
+
+.long { width: 72%; }
+.short { width: 42%; }
+
+.sparkle {
+    color: #9a85df;
+    font-size: 22px;
+}
+
+.post-art {
+    height: 150px;
+    border-radius: 16px;
+    background: linear-gradient(140deg, #e8e0ff, #f8e3ed, #ffe9d8);
+    display: grid;
+    place-items: center;
+    color: #8b78c8;
+    font-size: 55px;
+    margin-bottom: 19px;
+}
+
+.caption-label {
+    color: #9a8acb;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.caption-text {
+    color: #5f5b70;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 10px 0 15px;
+}
+
+.tags {
+    color: #a18bd2;
+    font-size: 12px;
+}
+
+.float {
+    position: absolute;
+    padding: 13px 16px;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 12px 30px rgba(70,61,118,0.10);
+    color: #77708d;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.one {
+    top: 38px;
+    right: 0;
+    transform: rotate(5deg);
+}
+
+.two {
+    bottom: 38px;
+    left: 0;
+    transform: rotate(-5deg);
+}
+
+.float b {
+    color: #8b78d1;
+    margin-right: 6px;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 760px) {
+    .page {
+        grid-template-columns: 1fr;
+        padding: 35px 25px;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 43px;
+    }
+
+    .intro {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .visual {
+        min-height: 350px;
+    }
+
+    .post-card {
+        width: min(330px, 90%);
+    }
+
+    .one { right: 0; }
+    .two { left: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+    <section>
+        <div class="eyebrow">
+            ✦ YOUR IDEAS, BETTER CAPTIONS
+        </div>
+
+        <h1>
+            Social Media<br>
+            <span>Caption Assistant</span>
+        </h1>
+
+        <p class="intro">
+            Turn your thoughts into captions that feel just right.
+            Find the words for your next post and make every
+            share a little more meaningful.
+        </p>
+
+        <a href="generator.html" class="start">
+            Get Started →
+        </a>
+
+        <p class="note">
+            Simple • Creative • Made for your next post
+        </p>
+    </section>
+
+    <section class="visual">
+
+        <div class="glow"></div>
+
+        <div class="float one">
+            <b>✦</b> A little more creativity
+        </div>
+
+        <div class="post-card">
+
+            <div class="card-top">
+                <div class="avatar">✿</div>
+
+                <div class="user-lines">
+                    <div class="line long"></div>
+                    <div class="line short"></div>
+                </div>
+
+                <div class="sparkle">✧</div>
+            </div>
+
+            <div class="post-art">✿</div>
+
+            <div class="caption-label">
+                Caption Idea
+            </div>
+
+            <p class="caption-text">
+                A fresh moment, a new perspective,
+                and a story worth sharing.
+            </p>
+
+            <div class="tags">
+                #MakeItYours &nbsp; #ShareYourStory
+            </div>
+
+        </div>
+
+        <div class="float two">
+            <b>♡</b> Your voice, your style
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
